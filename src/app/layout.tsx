@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Handy Docs",
-  description: "Handy Docs – personal document application foundation",
+  description: "Handy Docs – offline-first personal document organizer (categories)",
 };
 export const viewport: Viewport = {
   width: "device-width",
