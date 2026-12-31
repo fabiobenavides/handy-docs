@@ -29,6 +29,9 @@ Implemented category/subcategory CRUD with persistent IndexedDB catalog, Unicode
 ### HD02/HD03 implementation
 Local picker/camera input (availability depends on device), metadata editing, optional expiry/status, document listing and confirmed duplicate replacement are implemented for PDF, Word, JPEG, PNG and WebP up to 20 MiB each. IndexedDB v2 migrates v1 categories in place; separate Blob and metadata stores share transactions. This is a synthetic-data prototype, not encrypted storage. Preview/share, file integrity hashing, encrypted native storage and backup are pending.
 
+### HD05 implementation
+Tap a document for offline PDF page rendering (bundled PDF.js worker/fonts) or image preview; Word and any unsupported preview can open via explicit Android app chooser or web download. Browse all, uncategorized, category and subcategory locations. Android passes a read-only grant to a dedicated private cache content URI, with 20 MiB bounded chunks/100 MiB cache and 24-hour cleanup on app launch/next open. The chosen app may retain a copy; HD07 protection and backup remain pending.
+
 ### Data model and implementation boundaries
 
 - Category: id, name, timestamps. Subcategory: id, categoryId, name, timestamps. Unique normalized names within parent; independent of UI language.
@@ -72,6 +75,9 @@ CRUD de categorías y subcategorías implementado con catálogo persistente Inde
 
 ### Implementación HD02/HD03
 Selector local/cámara según dispositivo, edición de metadatos, vencimiento opcional/estado, listado y reemplazo de duplicados confirmado implementados para PDF, Word, JPEG, PNG y WebP hasta 20 MiB. IndexedDB v2 conserva categorías v1; metadatos y Blob separados comparten transacciones. Prototipo para datos ficticios, sin cifrado. Pendientes vista previa, compartir, hash de integridad, almacenamiento nativo cifrado y respaldo.
+
+### Implementación HD05
+Tocá documentos PDF e imágenes para vista previa local; PDF.js incluye trabajador y fuentes sin CDN. Word y formatos no visualizables pueden abrirse con el selector Android (URI de contenido con permiso temporal de lectura, copia privada y purga al abrir/iniciar tras 24 horas), o descargarse en web. Se pueden explorar todos, sin categoría, categorías y subcategorías. HD07 sigue pendiente.
 
 ### Modelo e implementación
 

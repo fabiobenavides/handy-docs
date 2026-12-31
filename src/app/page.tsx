@@ -11,7 +11,7 @@ import DocumentCatalog from "./document-catalog";
 const words = {
   es: {
     language: "Idioma", title: "Categorías", intro: "Organizá tus documentos en categorías y subcategorías.",
-    privacy: "Usá solo documentos ficticios y nombres genéricos hasta implementar cifrado y respaldo.",
+    privacy: "Organizá tus archivos y encontralos cuando los necesités.",
     offline: "Funciona sin conexión. Las categorías se guardan en este dispositivo.",
     loading: "Cargando categorías…", retry: "Volver a intentar",
     newCategory: "Nueva categoría", editCategory: "Editar categoría", newSubcategory: "Nueva subcategoría",
@@ -28,7 +28,7 @@ const words = {
   },
   en: {
     language: "Language", title: "Categories", intro: "Organize your documents into categories and subcategories.",
-    privacy: "Use synthetic documents and generic names only until encryption and backup are implemented.",
+    privacy: "Organize your files and find them when needed.",
     offline: "Works offline. Categories are stored on this device.",
     loading: "Loading categories…", retry: "Try again",
     newCategory: "New category", editCategory: "Edit category", newSubcategory: "New subcategory",
