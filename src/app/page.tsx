@@ -4,41 +4,43 @@ import {
   MAX_NAME_LENGTH, TaxonomyError, emptyTaxonomy,
   type Change, type Taxonomy, type TaxonomyErrorCode,
 } from "../lib/taxonomy";
-import { loadTaxonomy, saveChange } from "../lib/taxonomy-store";
+import { loadCatalog, saveChange } from "../lib/taxonomy-store";
+import type { DocumentMeta } from "../lib/documents";
+import DocumentCatalog from "./document-catalog";
 
 const words = {
   es: {
     language: "Idioma", title: "Categorías", intro: "Organizá tus documentos en categorías y subcategorías.",
-    privacy: "Por ahora, usá solo nombres genéricos. Los documentos, el cifrado y el respaldo todavía no están disponibles.",
+    privacy: "Usá solo documentos ficticios y nombres genéricos hasta implementar cifrado y respaldo.",
     offline: "Funciona sin conexión. Las categorías se guardan en este dispositivo.",
     loading: "Cargando categorías…", retry: "Volver a intentar",
     newCategory: "Nueva categoría", editCategory: "Editar categoría", newSubcategory: "Nueva subcategoría",
     editSubcategory: "Editar subcategoría", edit: "Editar", remove: "Eliminar", save: "Guardar", cancel: "Cancelar",
     name: "Nombre", parent: "Categoría", empty: "Todavía no tenés categorías. Creá la primera.",
     noSubcategories: "Sin subcategorías", uncategorized: "Sin categoría",
-    uncategorizedInfo: "Reservado para documentos sin clasificación cuando se habilite su importación.",
+    uncategorizedInfo: "Documentos sin clasificación.",
     notEmptyInfo: "Mové o eliminá sus subcategorías antes de eliminar esta categoría.",
     confirmTitle: "¿Eliminar?", confirm: "Confirmá la eliminación de", saved: "Cambios guardados.",
     invalidName: "Ingresá un nombre válido de 1 a 80 caracteres, sin saltos ni caracteres de control.",
     duplicateName: "Ese nombre ya existe en este nivel.", reservedName: "Ese nombre está reservado.", limit: "Se alcanzó el límite de categorías o subcategorías.",
-    notFound: "El elemento ya no existe. Volvé a cargar.", notEmpty: "Mové o eliminá las subcategorías primero.",
+    notFound: "El elemento ya no existe. Volvé a cargar.", notEmpty: "Mové o eliminá las subcategorías y documentos primero.",
     storage: "No se pudo acceder al almacenamiento. No se guardaron los cambios. Volvé a intentar.",
   },
   en: {
     language: "Language", title: "Categories", intro: "Organize your documents into categories and subcategories.",
-    privacy: "For now, use generic names only. Document storage, encryption and backup are not available yet.",
+    privacy: "Use synthetic documents and generic names only until encryption and backup are implemented.",
     offline: "Works offline. Categories are stored on this device.",
     loading: "Loading categories…", retry: "Try again",
     newCategory: "New category", editCategory: "Edit category", newSubcategory: "New subcategory",
     editSubcategory: "Edit subcategory", edit: "Edit", remove: "Delete", save: "Save", cancel: "Cancel",
     name: "Name", parent: "Category", empty: "No categories yet. Create your first one.",
     noSubcategories: "No subcategories", uncategorized: "Uncategorized",
-    uncategorizedInfo: "Reserved for unclassified documents when import becomes available.",
+    uncategorizedInfo: "Documents without classification.",
     notEmptyInfo: "Move or delete the subcategories before deleting this category.",
     confirmTitle: "Delete?", confirm: "Confirm deletion of", saved: "Changes saved.",
     invalidName: "Enter a valid name of 1 to 80 characters without line breaks or control characters.",
     duplicateName: "That name already exists at this level.", reservedName: "That name is reserved.", limit: "The category or subcategory limit has been reached.",
-    notFound: "This item no longer exists. Reload the list.", notEmpty: "Move or delete the subcategories first.",
+    notFound: "This item no longer exists. Reload the list.", notEmpty: "Move or delete the subcategories and documents first.",
     storage: "Could not access storage. Changes were not saved. Please try again.",
   },
 } as const;
@@ -49,6 +51,7 @@ type Removal = { type: "category" | "subcategory"; id: string; name: string };
 export default function Home() {
   const [language, setLanguage] = useState<"es" | "en">("es");
   const [taxonomy, setTaxonomy] = useState<Taxonomy>(emptyTaxonomy);
+  const [docs, setDocs] = useState<DocumentMeta[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TaxonomyErrorCode | null>(null);
@@ -59,8 +62,8 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-    loadTaxonomy().then(
-      data => { if (active) { setTaxonomy(data); setLoaded(true); } },
+    loadCatalog().then(
+      data => { if (active) { setTaxonomy(data.taxonomy); setDocs(data.documents); setLoaded(true); } },
       () => { if (active) setError("storage"); },
     );
     return () => { active = false; };
@@ -88,7 +91,7 @@ export default function Home() {
   async function retryLoad() {
     setBusy(true);
     setError(null);
-    try { setTaxonomy(await loadTaxonomy()); setLoaded(true); }
+    try { const data=await loadCatalog(); setTaxonomy(data.taxonomy); setDocs(data.documents); setLoaded(true); }
     catch { setError("storage"); }
     finally { setBusy(false); }
   }
@@ -113,7 +116,8 @@ export default function Home() {
     setError(null);
     setSaved(false);
     try {
-      setTaxonomy(await saveChange(change));
+      await saveChange(change);
+      const data=await loadCatalog(); setTaxonomy(data.taxonomy); setDocs(data.documents);
       setEditor(null);
       setRemoval(null);
       setSaved(true);
@@ -162,6 +166,7 @@ export default function Home() {
         {error ? <><p role="alert">{copy[error]}</p><button type="button" disabled={busy} onClick={() => void retryLoad()}>{copy.retry}</button></> : <p role="status">{copy.loading}</p>}
       </section>}
       {loaded && <>
+        <DocumentCatalog language={language} taxonomy={taxonomy} docs={docs} taxonomyBusy={busy} onChange={data=>{setTaxonomy(data.taxonomy);setDocs(data.documents);}} />
         {saved && <p role="status" className="success">{copy.saved}</p>}
         {editor && <section className="panel" aria-labelledby="editor-heading">
           <h2 id="editor-heading">{formTitle}</h2>
@@ -205,7 +210,7 @@ export default function Home() {
             <h2>{category.name}</h2>
             <div className="actions">
               <button type="button" disabled={busy} aria-label={copy.edit + ": " + category.name} onClick={() => openEditor({ type: "category", id: category.id, name: category.name, categoryId: "" })}>{copy.edit}</button>
-              <button type="button" disabled={busy || subs.length > 0} aria-label={copy.remove + ": " + category.name} onClick={() => openRemoval({ type: "category", id: category.id, name: category.name })}>{copy.remove}</button>
+              <button type="button" disabled={busy || subs.length > 0 || docs.some(d=>d.categoryId===category.id)} aria-label={copy.remove + ": " + category.name} onClick={() => openRemoval({ type: "category", id: category.id, name: category.name })}>{copy.remove}</button>
               <button className="primary" type="button" disabled={busy} aria-label={copy.newSubcategory + ": " + category.name}
                 onClick={() => openEditor({ type: "subcategory", name: "", categoryId: category.id })}>+ {copy.newSubcategory}</button>
             </div>
@@ -215,7 +220,7 @@ export default function Home() {
                 <div className="actions">
                   <button type="button" disabled={busy} aria-label={copy.edit + ": " + category.name + " / " + sub.name}
                     onClick={() => openEditor({ type: "subcategory", id: sub.id, name: sub.name, categoryId: sub.categoryId })}>{copy.edit}</button>
-                  <button type="button" disabled={busy} aria-label={copy.remove + ": " + category.name + " / " + sub.name}
+                  <button type="button" disabled={busy || docs.some(d=>d.subcategoryId===sub.id)} aria-label={copy.remove + ": " + category.name + " / " + sub.name}
                     onClick={() => openRemoval({ type: "subcategory", id: sub.id, name: sub.name })}>{copy.remove}</button>
                 </div>
               </li>)}
