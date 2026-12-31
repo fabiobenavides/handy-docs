@@ -22,3 +22,6 @@ for (const [,tag,asset] of html.matchAll(/<(script|link)\b[^>]*(?:src|href)="([^
   assert.ok((await stat(path)).isFile(), tag + ": missing asset " + asset);
 }
 console.log("Static export and bundled entry point verified.");
+
+assert.ok((await stat("out/pdf-assets/pdf.worker.min.mjs")).isFile(),"Local PDF worker missing");
+assert.ok((await readdir("out/pdf-assets/standard_fonts")).length>0,"Local PDF fonts missing");
