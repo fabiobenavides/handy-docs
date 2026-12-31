@@ -1,0 +1,9 @@
+{
+  "appId": "dev.fabesa.handydocs",
+  "appName": "Handy Docs",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}
