@@ -1,5 +1,5 @@
 import { applyChange, emptyTaxonomy, readTaxonomy, TaxonomyError, type Change, type Taxonomy } from "./taxonomy";
-import { checkedFields, duplicateOf, DocumentError, type DocumentMeta, type Fields, type PreparedFile } from "./documents";
+import { checkedFields, duplicateOf, importExpiryDate, DocumentError, type DocumentMeta, type Fields, type PreparedFile } from "./documents";
 
 const DB_NAME = "handy-docs-taxonomy";
 const STORE = "catalog";
@@ -85,7 +85,7 @@ export async function importDocument(fields: Fields, file: PreparedFile, approve
     if (approved && !existing) throw new DocumentError("changed");
     const now = new Date().toISOString();
     const doc: DocumentMeta = {
-      ...checked, id: existing?.id ?? crypto.randomUUID(), revision: crypto.randomUUID(),
+      ...checked, expiryDate: importExpiryDate(checked.expiryDate, existing), id: existing?.id ?? crypto.randomUUID(), revision: crypto.randomUUID(),
       originalName: file.originalName, format: file.format, size: file.size, createdAt: existing?.createdAt ?? now, updatedAt: now,
     };
     tx.objectStore(DOCS).put(doc);
