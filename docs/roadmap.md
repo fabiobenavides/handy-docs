@@ -22,6 +22,10 @@ A personal, offline-first document organizer for keeping important documents at 
 
 **Proposed initial defaults and classification examples:** Personal identification → ID/passport/license; Vehicle → registration/insurance/inspection; Health → exams/vaccines; Family → school/certificates; Work → contracts/certifications. These are examples only; users create, rename and organize their own categories in either language. Do not prefill personal information or force a category on import.
 
+### HD01 status
+
+Implemented category/subcategory CRUD with persistent IndexedDB catalog, Unicode-normalized case-insensitive names, two-level hierarchy, safe move, explicit deletion confirmation, and prevention of deleting a category with children. Limits: 200 categories, 2,000 subcategories total, 80 characters per name. Uncategorized is reserved. Use generic category labels only until HD07 protection and recovery. Document assignment/reassignment and metadata/search remain pending for later features; this version stores no documents. Before HD02/HD03 real data, migrate the unencrypted catalog transactionally into the protected metadata store and preserve IDs.
+
 ### Data model and implementation boundaries
 
 - Category: id, name, timestamps. Subcategory: id, categoryId, name, timestamps. Unique normalized names within parent; independent of UI language.
@@ -59,6 +63,10 @@ Archivador personal para tener documentos importantes a mano, incluso sin conexi
 
 **Ejemplos de categorías editables:** Personal → cédula, pasaporte, licencia; Vehículos → marchamo, póliza, inspección; Salud → exámenes, vacunas; Familia → estudios, certificados; Trabajo → contratos, certificaciones. Son ejemplos, cada persona crea y cambia las categorías según sus necesidades. No llenar información personal automáticamente ni exigir una categoría para importar.
 
+### Estado de HD01
+
+CRUD de categorías y subcategorías implementado con catálogo persistente IndexedDB, nombres Unicode normalizados y sin distinción de mayúsculas, dos niveles, movimiento seguro, confirmación de borrado y prevención de eliminar categorías con subcategorías. Límites: 200 categorías, 2.000 subcategorías en total, 80 caracteres por nombre. Sin categoría se reserva. Usá solo nombres genéricos hasta HD07 de protección y recuperación. La asignación/reasignación de documentos y metadatos/búsqueda siguen pendientes; esta versión no guarda documentos. Antes de incorporar datos reales de HD02/HD03, migrar el catálogo sin cifrar transaccionalmente al almacén protegido y conservar IDs.
+
 ### Modelo e implementación
 
 - Categoría: id, nombre y fechas. Subcategoría: id, categoryId, nombre y fechas. Nombres normalizados únicos en su nivel, sin depender del idioma.
@@ -76,4 +84,4 @@ Archivador personal para tener documentos importantes a mano, incluso sin conexi
 4. Bloqueo de app, cifrado en reposo y respaldo/restauración cifrados; pruebas físicas, espacio lleno, manipulación de archivos, claves/recuperación y actualización/restauración. **Requisito para usar documentos sensibles reales**, no funcionalidad ya implementada.
 5. Mejoras futuras: cámara/escaneo, PDF de varias páginas, OCR local, recordatorios opt-in, grupos de archivos y sincronización protegida solo después de definir arquitectura y privacidad.
 
-Estado: propuesta inicial, funcionalidad pendiente. No contiene datos personales.
+Estado: HD01 (catálogo) implementado; asignación de documentos y HD02–HD07 pendientes. No contiene datos personales.

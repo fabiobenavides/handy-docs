@@ -12,3 +12,36 @@ h1 { font-size: clamp(1.6rem,6vw,2.4rem); margin:.3rem 0 1rem; }
 .eyebrow { font-size:.85rem; font-weight:700; letter-spacing:.02em; }
 .notice { font-weight:600; margin-top:1.25rem; }
 @media(prefers-color-scheme:dark) { :root { background:#112625; color:#e2f6ee; } .panel { background:#1b3836; border-color:#45675c; } button[aria-pressed=true] { background:#c8e7da; color:#163b37; } }
+
+.panel { margin-bottom:.85rem; overflow-wrap:anywhere; }
+.intro h1 { margin:0 0 .65rem; }
+h2 { font-size:1.15rem; margin:0 0 .75rem; }
+p { line-height:1.5; margin:.6rem 0; }
+.notice { border-left:3px solid #188065; padding:.55rem .7rem; font-weight:500; background:#e6f6ef; color:#163b37; }
+.muted { color:#486860; }
+.small { font-size:.84rem; }
+.success { color:#17683d; font-weight:600; }
+.error { color:#982a2a; font-weight:600; }
+form { display:grid; gap:.65rem; }
+label { font-weight:600; }
+input,select { width:100%; min-height:44px; padding:.65rem; font:inherit; color:inherit; background:transparent; border:1px solid #82a39c; border-radius:10px; }
+select option { background:#fff; color:#163b37; }
+input:focus-visible,select:focus-visible { outline:3px solid #188065; outline-offset:2px; }
+.actions { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+.primary { background:#163b37; color:#fff; border-color:#163b37; font-weight:600; }
+.danger { background:#982a2a; color:#fff; border-color:#982a2a; }
+.uncategorized { border-style:dashed; }
+.subcategories { margin:.75rem 0 0; list-style:none; padding:0; }
+.subcategories li { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:.5rem; border-top:1px solid #b8d1c8; padding:.65rem 0; }
+.subcategories li span { min-width:0; font-weight:600; }
+.empty { text-align:center; padding:.8rem; }
+@media(prefers-color-scheme:dark) {
+  .muted { color:#b1d5c8; }
+  .success { color:#a8e9b8; }
+  .error { color:#ffb5b5; }
+  .primary { background:#c8e7da; color:#163b37; }
+  .danger { background:#a92f2f; color:#fff; }
+  select option { background:#1b3836; color:#e2f6ee; }
+  .subcategories li { border-color:#45675c; }
+}

@@ -4,7 +4,7 @@
 
 ## English
 
-Handy Docs is a Next.js App Router + TypeScript foundation for a personal document app. It has a minimal bilingual starter screen, not document management yet. No uploads, document storage, accounts, external APIs, telemetry or AI calls have been implemented.
+Handy Docs is a Next.js App Router + TypeScript foundation for a personal document app. It now supports bilingual category and subcategory management (HD01): create, list, rename, move subcategories between categories, and delete with confirmation. Names are normalized, unique within each level, and generic names only should be used until encryption and backup are implemented. A category containing subcategories cannot be deleted until they are moved or removed. The catalog is stored offline in IndexedDB; clearing app/browser data removes it. No uploads, document storage, accounts, external APIs, telemetry or AI calls have been implemented.
 
 ### Development
 
@@ -29,7 +29,7 @@ See [pipeline and repository setup](docs/devsecops.md#english). `develop` is int
 
 ## Español
 
-Base Next.js App Router + TypeScript para una aplicación personal de documentos. De momento tiene pantalla inicial bilingüe, **sin gestión de documentos todavía**. No se cargan ni almacenan documentos; no hay cuentas, API externa, telemetría de la app ni IA.
+Base Next.js App Router + TypeScript para una aplicación personal de documentos. Ya permite gestionar categorías y subcategorías (HD01) en ambos idiomas: crear, consultar, renombrar, mover subcategorías entre categorías y eliminar previa confirmación. Los nombres se normalizan y son únicos en su nivel; usá exclusivamente nombres genéricos mientras se implementa cifrado y respaldo. Una categoría con subcategorías no se puede borrar hasta moverlas o eliminarlas. El catálogo se guarda sin conexión en IndexedDB; borrar los datos de la app o navegador lo elimina. **Aún no se cargan ni almacenan documentos**; no hay cuentas, API externa, telemetría de la app ni IA.
 
 ### Desarrollo
 
