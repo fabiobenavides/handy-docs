@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { prepareFile, checkedFields, duplicateOf, expiryStatus, MAX_FILE_BYTES } from "../src/lib/documents.ts";
+import { prepareFile, checkedFields, duplicateOf, importExpiryDate, expiryStatus, MAX_FILE_BYTES } from "../src/lib/documents.ts";
 const file=(bytes,name,type)=>new File([bytes],name,{type});
 test("accepts supported signature, rejects mismatches and oversized files",async()=>{
  const pdf=await prepareFile(file("%PDF-1.7\n","example.pdf","application/pdf"));
@@ -26,4 +26,15 @@ test("duplicate normalized by category and subcategory incl uncategorized",()=>{
 });
 test("calendar expiration states",()=>{
  assert.equal(expiryStatus(null,"2026-12-31"),"none");assert.equal(expiryStatus("2026-12-31","2026-12-31"),"today");assert.equal(expiryStatus("2026-12-30","2026-12-31"),"expired");assert.equal(expiryStatus("2027-01-30","2026-12-31"),"soon");assert.equal(expiryStatus("2027-01-31","2026-12-31"),"valid");
+});
+
+test("replacement with a blank expiry preserves the existing date; a new explicit date takes precedence",()=>{
+ const existing={expiryDate:"2028-02-29"};
+ assert.equal(importExpiryDate(null,existing),"2028-02-29");
+ assert.equal(importExpiryDate("2029-03-01",existing),"2029-03-01");
+ assert.equal(importExpiryDate(null,{expiryDate:null}),null);
+ assert.equal(importExpiryDate(null),null);
+ assert.equal(importExpiryDate("2029-03-01"),"2029-03-01");
+ // Metadata edits deliberately permit null, unlike blank replacement imports.
+ assert.equal(checkedFields({...fields,expiryDate:null},taxonomy).expiryDate,null);
 });
