@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { access, readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile, copyFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildVersion, setBuildVersion } from "./versioning.mjs";
@@ -46,6 +46,26 @@ xml = xml.replace(/android:allowBackup="true"/,'android:allowBackup="false"');
 if(!xml.includes('android:usesCleartextTraffic="false"')){
  if(xml.includes('android:usesCleartextTraffic="true"')) xml=xml.replace('android:usesCleartextTraffic="true"','android:usesCleartextTraffic="false"');
  else xml=xml.replace("<application","<application android:usesCleartextTraffic=\"false\"");
+}
+// Register the reviewed native chooser and expose only the dedicated private cache directory.
+const sourceDir=resolve(native,"app","src","main","java","dev","fabesa","handydocs");
+const templates=resolve(root,"native","android");
+for(const file of ["HandyOpenPlugin.java","HandyFileProvider.java"]) await copyFile(resolve(templates,file),resolve(sourceDir,file));
+await copyFile(resolve(templates,"handy_open_paths.xml"),resolve(native,"app","src","main","res","xml","handy_open_paths.xml"));
+const activity=resolve(sourceDir,"MainActivity.java");
+let activityCode=await readFile(activity,"utf8");
+if(!activityCode.includes("registerPlugin(HandyOpenPlugin.class)")){
+ if(!/class MainActivity extends BridgeActivity\s*\{/.test(activityCode))throw Error("Unexpected MainActivity template");
+ activityCode=activityCode.replace(/class MainActivity extends BridgeActivity\s*\{/,'class MainActivity extends BridgeActivity {\n    @Override public void onCreate(android.os.Bundle state) {\n        registerPlugin(HandyOpenPlugin.class);\n        super.onCreate(state);\n    }');
+ await writeFile(activity,activityCode);
+}
+if(!xml.includes('android:name=".HandyFileProvider"')){
+ xml=xml.replace("</application>",'    <provider android:name=".HandyFileProvider" android:authorities="${applicationId}.handyopen" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/handy_open_paths"/></provider>\n    </application>');
+}
+if(!xml.includes('android:mimeType="application/pdf"')){
+ const types=["application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","image/*"];
+ const queries=types.map(type=>'<intent><action android:name="android.intent.action.VIEW"/><data android:mimeType="'+type+'"/></intent>').join("");
+ xml=xml.includes("<queries>")?xml.replace("</queries>",queries+"</queries>"):xml.replace("</manifest>","<queries>"+queries+"</queries></manifest>");
 }
 await writeFile(manifest,xml);
 let source = setBuildVersion(await readFile(gradle,"utf8"),buildVersion(releaseRun));

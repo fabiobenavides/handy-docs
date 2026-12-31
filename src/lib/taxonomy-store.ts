@@ -1,5 +1,5 @@
 import { applyChange, emptyTaxonomy, readTaxonomy, TaxonomyError, type Change, type Taxonomy } from "./taxonomy";
-import { checkedFields, duplicateOf, DocumentError, type DocumentMeta, type Fields, type PreparedFile } from "./documents";
+import { checkedFields, duplicateOf, importExpiryDate, DocumentError, type DocumentMeta, type Fields, type PreparedFile } from "./documents";
 
 const DB_NAME = "handy-docs-taxonomy";
 const STORE = "catalog";
@@ -85,7 +85,7 @@ export async function importDocument(fields: Fields, file: PreparedFile, approve
     if (approved && !existing) throw new DocumentError("changed");
     const now = new Date().toISOString();
     const doc: DocumentMeta = {
-      ...checked, id: existing?.id ?? crypto.randomUUID(), revision: crypto.randomUUID(),
+      ...checked, expiryDate: importExpiryDate(checked.expiryDate, existing), id: existing?.id ?? crypto.randomUUID(), revision: crypto.randomUUID(),
       originalName: file.originalName, format: file.format, size: file.size, createdAt: existing?.createdAt ?? now, updatedAt: now,
     };
     tx.objectStore(DOCS).put(doc);
@@ -114,3 +114,22 @@ export const deleteDocument = (id: string, revision: string) => transact((catalo
   tx.objectStore(BYTES).delete(id);
   return { ...catalog, documents: catalog.documents.filter(d => d.id !== id) };
 });
+
+// Read the current revision and its bytes in one transaction. Never mutate the catalog.
+export async function readDocumentBytes(id:string, revision:string):Promise<Blob> {
+  const db=await openDatabase();
+  try {
+    return await new Promise<Blob>((resolve,reject)=>{
+      const tx=db.transaction([DOCS,BYTES],"readonly");
+      const meta=tx.objectStore(DOCS).get(id), bytes=tx.objectStore(BYTES).get(id);
+      tx.onabort=tx.onerror=()=>reject(new DocumentError("storage"));
+      tx.oncomplete=()=>{
+        if(!meta.result || meta.result.revision!==revision) { reject(new DocumentError("changed"));return; }
+        if(!(bytes.result instanceof Blob) || bytes.result.size!==meta.result.size || bytes.result.size<1 || bytes.result.size>20*1024*1024) {
+          reject(new DocumentError("storage"));return;
+        }
+        resolve(bytes.result);
+      };
+    });
+  } finally {db.close();}
+}

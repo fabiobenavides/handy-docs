@@ -16,3 +16,5 @@ next-env.d.ts
 *.pem
 local.properties
 .DS_Store
+
+public/pdf-assets/

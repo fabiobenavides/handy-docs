@@ -98,3 +98,9 @@ export function expiryStatus(expiryDate: string | null, today: string) {
   const days = (Date.parse(expiryDate) - Date.parse(today)) / 86400000;
   return days <= 30 ? "soon" as const : "valid" as const;
 }
+
+/** Import leaves an existing expiration unchanged when the replacement form is blank.
+ * Clearing metadata intentionally is handled by editDocument, not by import. */
+export function importExpiryDate(requested: string | null, existing?: Pick<DocumentMeta, "expiryDate">): string | null {
+  return requested ?? existing?.expiryDate ?? null;
+}

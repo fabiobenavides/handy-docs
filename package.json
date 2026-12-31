@@ -14,14 +14,17 @@
     "check:export": "node scripts/check-export.mjs",
     "android:prepare": "npm run build && node scripts/prepare-android.mjs --prepare-only",
     "android:apk": "npm run build && node scripts/prepare-android.mjs",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "predev": "node scripts/prepare-pdf-assets.mjs",
+    "prebuild": "node scripts/prepare-pdf-assets.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",
     "@capacitor/core": "8.7.2",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
     "@capacitor/cli": "8.7.2",
