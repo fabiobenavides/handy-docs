@@ -4,7 +4,7 @@
 
 ## English
 
-Use the **+** button beside the language selector to create a category, or the existing New category button.
+Use the **+** button beside the language selector to create a category.
 
 Handy Docs is a Next.js App Router + TypeScript foundation for a personal document app. It now supports bilingual category and subcategory management (HD01): create, list, rename, move subcategories between categories, and delete with confirmation. Names are normalized, unique within each level, and generic names only should be used until encryption and backup are implemented. A category containing subcategories cannot be deleted until they are moved or removed. The catalog is stored offline in IndexedDB; clearing app/browser data removes it. Local import and editable document metadata now support PDF, Word (.doc/.docx), JPEG, PNG and WebP (20 MiB each), optional expiry, categorized/uncategorized assignment and confirmed duplicate replacement. IndexedDB stores separate metadata and Blob copies transactionally; original files are untouched. Format screening is not malware validation. Do not use sensitive real documents before HD07 encryption, lock and backup. Tap a document to preview PDF pages/images offline, or explicitly open it in a compatible Android viewer (browser downloads a copy). Browse categories and subcategories. The chosen app can keep its own copy. Sharing and encrypted backups remain pending. No accounts, external APIs, telemetry or AI calls.
 
@@ -31,7 +31,7 @@ See [pipeline and repository setup](docs/devsecops.md#english). `develop` is int
 
 ## Español
 
-Usá el botón **+** junto al selector de idioma para crear una categoría, o el botón Nueva categoría.
+Usá el botón **+** junto al selector de idioma para crear una categoría.
 
 Base Next.js App Router + TypeScript para una aplicación personal de documentos. Ya permite gestionar categorías y subcategorías (HD01) en ambos idiomas: crear, consultar, renombrar, mover subcategorías entre categorías y eliminar previa confirmación. Los nombres se normalizan y son únicos en su nivel; usá exclusivamente nombres genéricos mientras se implementa cifrado y respaldo. Una categoría con subcategorías no se puede borrar hasta moverlas o eliminarlas. El catálogo se guarda sin conexión en IndexedDB; borrar los datos de la app o navegador lo elimina. Importación local PDF, Word (.doc/.docx), JPEG, PNG y WebP (20 MiB por archivo), nombre editable, vencimiento opcional, clasificación y reemplazo de duplicados confirmado. IndexedDB almacena metadatos y copias Blob en una transacción; no modifica originales. La detección de formato no es un antivirus. No usar archivos sensibles reales hasta HD07 (cifrado, bloqueo y respaldo). Tocá un documento para ver PDF por páginas o imágenes sin conexión, o abrilo expresamente en una aplicación compatible de Android (web descarga una copia). Navegá categorías y subcategorías. La aplicación elegida puede guardar su propia copia. Compartir y respaldo cifrado siguen pendientes. No hay cuentas, API externa, telemetría ni IA.
 
