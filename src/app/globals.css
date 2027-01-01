@@ -14,7 +14,6 @@ h1 { font-size: clamp(1.6rem,6vw,2.4rem); margin:.3rem 0 1rem; }
 @media(prefers-color-scheme:dark) { :root { background:#112625; color:#e2f6ee; } .panel { background:#1b3836; border-color:#45675c; } button[aria-pressed=true] { background:#c8e7da; color:#163b37; } }
 
 .panel { margin-bottom:.85rem; overflow-wrap:anywhere; }
-.intro h1 { margin:0 0 .65rem; }
 h2 { font-size:1.15rem; margin:0 0 .75rem; }
 p { line-height:1.5; margin:.6rem 0; }
 .notice { border-left:3px solid #188065; padding:.55rem .7rem; font-weight:500; background:#e6f6ef; color:#163b37; }
@@ -58,6 +57,6 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 
 /* Compact, accessible header action beside the language selector. */
 .app-header { flex-wrap:wrap; }
-.app-header strong { min-width:0; }
+.app-title { min-width:0; margin:0; font-size:1rem; font-weight:700; }
 .header-actions { display:flex; align-items:center; gap:.35rem; }
 .header-create { width:44px; height:44px; padding:0; display:grid; place-items:center; font-size:1.6rem; line-height:1; }
