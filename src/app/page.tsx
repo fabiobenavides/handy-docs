@@ -103,6 +103,12 @@ export default function Home() {
     setSaved(false);
   }
 
+  const canCreateCategory = loaded && !busy && !editing && !confirming;
+  function createCategory() {
+    if (!canCreateCategory) return;
+    openEditor({ type: "category", name: "", categoryId: "" });
+  }
+
   function openRemoval(next: Removal) {
     setRemoval(next);
     setEditor(null);
@@ -148,19 +154,24 @@ export default function Home() {
 
   return (
     <main className="shell">
-      <header>
+      <header className="app-header">
         <strong>Handy Docs</strong>
+        <div className="header-actions">
+        <button className="primary header-create" type="button" aria-label={copy.newCategory} title={copy.newCategory} disabled={!canCreateCategory} onClick={createCategory}>
+          <span aria-hidden="true">+</span>
+        </button>
         <nav aria-label={copy.language}>
           <button type="button" lang="es" aria-pressed={language === "es"} onClick={() => changeLanguage("es")}>ES</button>
           <button type="button" lang="en" aria-pressed={language === "en"} onClick={() => changeLanguage("en")}>EN</button>
         </nav>
+        </div>
       </header>
       <section className="panel intro">
         <h1>{copy.title}</h1>
         <p>{copy.intro}</p>
         <p className="notice">{copy.privacy}</p>
         <p className="muted">{copy.offline}</p>
-        {loaded && <button className="primary" type="button" disabled={busy} onClick={() => openEditor({ type: "category", name: "", categoryId: "" })}>+ {copy.newCategory}</button>}
+        {loaded && <button className="primary" type="button" disabled={!canCreateCategory} onClick={createCategory}>+ {copy.newCategory}</button>}
       </section>
       {!loaded && <section className="panel">
         {error ? <><p role="alert">{copy[error]}</p><button type="button" disabled={busy} onClick={() => void retryLoad()}>{copy.retry}</button></> : <p role="status">{copy.loading}</p>}
