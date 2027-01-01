@@ -16,7 +16,7 @@ const words = {
     loading: "Cargando categorías…", retry: "Volver a intentar",
     newCategory: "Nueva categoría", editCategory: "Editar categoría", newSubcategory: "Nueva subcategoría",
     editSubcategory: "Editar subcategoría", edit: "Editar", remove: "Eliminar", save: "Guardar", cancel: "Cancelar",
-    name: "Nombre", parent: "Categoría", empty: "Todavía no tenés categorías. Creá la primera.",
+    name: "Nombre", parent: "Categoría", empty: "Todavía no tenés categorías. Creá la primera con el botón + de arriba.",
     noSubcategories: "Sin subcategorías", uncategorized: "Sin categoría",
     uncategorizedInfo: "Documentos sin clasificación.",
     notEmptyInfo: "Mové o eliminá sus subcategorías antes de eliminar esta categoría.",
@@ -33,7 +33,7 @@ const words = {
     loading: "Loading categories…", retry: "Try again",
     newCategory: "New category", editCategory: "Edit category", newSubcategory: "New subcategory",
     editSubcategory: "Edit subcategory", edit: "Edit", remove: "Delete", save: "Save", cancel: "Cancel",
-    name: "Name", parent: "Category", empty: "No categories yet. Create your first one.",
+    name: "Name", parent: "Category", empty: "No categories yet. Create your first one using the + button above.",
     noSubcategories: "No subcategories", uncategorized: "Uncategorized",
     uncategorizedInfo: "Documents without classification.",
     notEmptyInfo: "Move or delete the subcategories before deleting this category.",
@@ -171,7 +171,6 @@ export default function Home() {
         <p>{copy.intro}</p>
         <p className="notice">{copy.privacy}</p>
         <p className="muted">{copy.offline}</p>
-        {loaded && <button className="primary" type="button" disabled={!canCreateCategory} onClick={createCategory}>+ {copy.newCategory}</button>}
       </section>
       {!loaded && <section className="panel">
         {error ? <><p role="alert">{copy[error]}</p><button type="button" disabled={busy} onClick={() => void retryLoad()}>{copy.retry}</button></> : <p role="status">{copy.loading}</p>}
