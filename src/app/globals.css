@@ -55,3 +55,9 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 .preview-image,.preview-canvas { display:block; max-width:100%; height:auto; margin:1rem auto; background:white; }
 .preview-canvas[hidden] { display:none; }
 @media(prefers-color-scheme:dark){.preview-overlay{--preview-bg:#112625}}
+
+/* Compact, accessible header action beside the language selector. */
+.app-header { flex-wrap:wrap; }
+.app-header strong { min-width:0; }
+.header-actions { display:flex; align-items:center; gap:.35rem; }
+.header-create { width:44px; height:44px; padding:0; display:grid; place-items:center; font-size:1.6rem; line-height:1; }
