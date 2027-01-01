@@ -10,9 +10,7 @@ import DocumentCatalog from "./document-catalog";
 
 const words = {
   es: {
-    language: "Idioma", title: "Categorías", intro: "Organizá tus documentos en categorías y subcategorías.",
-    privacy: "Organizá tus archivos y encontralos cuando los necesités.",
-    offline: "Funciona sin conexión. Las categorías se guardan en este dispositivo.",
+    language: "Idioma",
     loading: "Cargando categorías…", retry: "Volver a intentar",
     newCategory: "Nueva categoría", editCategory: "Editar categoría", newSubcategory: "Nueva subcategoría",
     editSubcategory: "Editar subcategoría", edit: "Editar", remove: "Eliminar", save: "Guardar", cancel: "Cancelar",
@@ -27,9 +25,7 @@ const words = {
     storage: "No se pudo acceder al almacenamiento. No se guardaron los cambios. Volvé a intentar.",
   },
   en: {
-    language: "Language", title: "Categories", intro: "Organize your documents into categories and subcategories.",
-    privacy: "Organize your files and find them when needed.",
-    offline: "Works offline. Categories are stored on this device.",
+    language: "Language",
     loading: "Loading categories…", retry: "Try again",
     newCategory: "New category", editCategory: "Edit category", newSubcategory: "New subcategory",
     editSubcategory: "Edit subcategory", edit: "Edit", remove: "Delete", save: "Save", cancel: "Cancel",
@@ -155,7 +151,7 @@ export default function Home() {
   return (
     <main className="shell">
       <header className="app-header">
-        <strong>Handy Docs</strong>
+        <h1 className="app-title">Handy Docs</h1>
         <div className="header-actions">
         <button className="primary header-create" type="button" aria-label={copy.newCategory} title={copy.newCategory} disabled={!canCreateCategory} onClick={createCategory}>
           <span aria-hidden="true">+</span>
@@ -166,12 +162,6 @@ export default function Home() {
         </nav>
         </div>
       </header>
-      <section className="panel intro">
-        <h1>{copy.title}</h1>
-        <p>{copy.intro}</p>
-        <p className="notice">{copy.privacy}</p>
-        <p className="muted">{copy.offline}</p>
-      </section>
       {!loaded && <section className="panel">
         {error ? <><p role="alert">{copy[error]}</p><button type="button" disabled={busy} onClick={() => void retryLoad()}>{copy.retry}</button></> : <p role="status">{copy.loading}</p>}
       </section>}
