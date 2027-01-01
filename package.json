@@ -19,7 +19,7 @@
     "prebuild": "node scripts/prepare-pdf-assets.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "8.7.2",
+    "@capacitor/android": "9.2.1",
     "@capacitor/core": "8.7.2",
     "next": "16.5.3",
     "react": "19.3.1",
